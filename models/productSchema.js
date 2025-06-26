@@ -9,7 +9,7 @@ const productSchema = mongoose.Schema({
     required: true,
   },
   size: {
-    type: Number,
+    type: String,
     required: true,
   },
   category: {
@@ -20,14 +20,14 @@ const productSchema = mongoose.Schema({
     type: String,
     required: true,
   },
-  image:{
-    type:String,
+  image: {
+    type: String,
     required: true,
   },
- created_on: {
+  created_on: {
     type: Date,
     default: Date.now,
-  }
+  },
 });
 
 const productModel = mongoose.model("product", productSchema);
