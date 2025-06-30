@@ -8,13 +8,15 @@ const authControllers = {
       name,
       email,
       password,
+      role,
       // contact,  address, image
     } = req.body;
 
     if (
       !name ||
       !email ||
-      !password
+      !password ||
+      !role
       // || !contact ||  !address || !image
     ) {
       res.json({ message: "Requried Fields are missing." });
@@ -27,6 +29,7 @@ const authControllers = {
       name,
       email,
       password: hashPassword,
+      role,
       // contact,
       // address,
       // image,
@@ -62,6 +65,8 @@ const authControllers = {
     });
   },
   login: async (req, res) => {
+    console.log(req.body, 'bodyyy');
+    
     const { email, password } = req.body;
 
     if (!email || !password) {
